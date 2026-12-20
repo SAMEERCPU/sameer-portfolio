@@ -15,12 +15,12 @@
         }
       } catch (e) { /* sessionStorage unavailable — loader just replays */ }
       try {
-                document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-theme', 'light');
         var savedTheme = localStorage.getItem('sbTheme');
-        if (savedTheme === 'light') {
-          document.documentElement.setAttribute('data-theme', 'light');
+        if (savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
         }
-      } catch (e) { /* localStorage unavailable — stays on the dark theme */ }
+      } catch (e) { /* localStorage unavailable — stays on the light theme */ }
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -305,6 +305,40 @@
   </div>
 
   <main id="main-content">
+    <section class="section section--snug hud-grid" id="publication" style="padding-top: calc(var(--header-h) + 32px);">
+  <div class="container">
+    <span class="eyebrow reveal">Publication</span>
+    <h2 class="section-heading reveal">Research paper.</h2>
+
+    <div class="glass-panel corner-frame reveal" style="margin-top:24px; padding:28px;">
+      <div class="tag-row" style="margin-bottom:14px;">
+        <span class="tag">IOE Graduate Conference</span>
+        <span class="tag">November 2026</span>
+        
+      </div>
+
+      <p class="project-body-text" style="margin:0;">
+        B. Marasini, <strong style="font-weight:700; color:var(--ink);">S. Baskota</strong>, B. Karki, and P. Baniya,
+        &ldquo;Crop Health Assessment Using UAV Imagery and Machine Learning-Based
+        Classification,&rdquo; Presented at the IOE Graduate Conference, November 2026.
+      </p>
+
+      <div class="report-box">
+        <div class="report-info">
+          <span class="report-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg></span>
+          <div>
+            <strong>Full paper (PDF)</strong>
+            <span class="report-note">Read it online or save a copy.</span>
+          </div>
+        </div>
+        <div class="report-actions">
+          <a href="assets/publications/crop-health-paper.pdf" target="_blank" rel="noopener" class="btn btn--primary">Read paper</a>
+          <a href="assets/publications/crop-health-paper.pdf" download class="btn btn--ghost">Download paper</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
     <header class="page-header hud-grid">
       <div class="container">
         <span class="eyebrow">Page // Projects</span>
@@ -455,7 +489,9 @@
           </article>
         </div>
       </div>
+    
     </section>
+    
 
     <section class="section section--tight">
       <div class="container">
@@ -668,7 +704,7 @@
         The Phantom 4 Pro V2.0 was selected for its high-resolution RGB camera and OcuSync video 
         transmission. It has a take-off weight of 1,375 g, an approximate flight time of 30 minutes,
          and a 5,870 mAh battery. Its 20 MP, 1-inch CMOS sensor features an 84&deg; field of view, an 8.8 mm lens,
-          an f/2.8 &ndash; f/11 aperture, and a mechanical shutter. The camera is mounted on a three-axis gimbal,
+          an f/2.8 &mdash; f/11 aperture, and a mechanical shutter. The camera is mounted on a three-axis gimbal,
            while GPS and GLONASS support positioning.
         
           </p>
@@ -928,9 +964,10 @@
       <div class="project-subhead">Acknowledgements</div>
       <p class="project-body-text">
         We are grateful to our supervisors, Asst. Prof. Kamal Darlami and Asst. Prof. Swaviman Acharya; to GeoKrishi for the
-        drone and guidance; to the Nepal Agricultural Research Council in Chitwan and Asst. Prof. Krishna Aryal Rampur Campus for field access and
-        support; and to DroneDeploy for the mapping software. 
-        </p>
+        drone and guidance; to the Nepal Agricultural Research Council in Chitwan and IAAS Rampur Campus for field access and
+        support; and to DroneDeploy for the mapping software. The project code is archived on Zenodo:
+        <a href="https://doi.org/10.5281/zenodo.19250839" target="_blank" rel="noopener">doi:10.5281/zenodo.19250839</a>.
+      </p>
 
       <div class="project-subhead">Image Gallery</div>
       <div class="gallery-grid">
@@ -975,16 +1012,16 @@
           <img src="images/spad_prediction.png" alt="SPAD Prediction" class="thumb-image">
           <span>SPAD Prediction</span>
         </div>
-        <div class="thumb-placeholder">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><circle cx="12" cy="14" r="3.5"/></svg>
-          <img src="images/Predicted_bymodel.png" alt="Prediction by model " class="thumb-image">
-          <span>Prediction by model </span>
-        </div>
         <!-- IMAGE PLACEHOLDER: additional field photograph -->
         <div class="thumb-placeholder">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><circle cx="12" cy="14" r="3.5"/></svg>
           <img src="images/Used drone .jpg" alt="Dji Phantom 4" class="thumb-image">
           <span>Dji Phantom 4</span>
+        </div>
+        <div class="thumb-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><circle cx="12" cy="14" r="3.5"/></svg>
+          <img src="images/Predicted_bymodel.png" alt="Prediction by model " class="thumb-image">
+          <span>Prediction by model </span>
         </div>
         <!-- PROJECT VIDEO (YouTube): paste your YouTube link where it says PASTE-YOUR-YOUTUBE-LINK-HERE -->
         <div class="thumb-placeholder">
@@ -1414,7 +1451,7 @@ gust envelopes.
         <div class="footer-links">
           <div class="footer-col-heading">Elsewhere</div>
           <div class="footer-list">
-            <a href="https://github.com/SAMEERCPU" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/sameerbaskota" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C7.5 2.8 6.4 3.1 6.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 5 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
               GitHub
             </a>
