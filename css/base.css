@@ -55,9 +55,9 @@
   --cyan-rgb: 141, 180, 224;
   --cyan-dim: #6A93C2;
   --cyan-glow: rgba(141, 180, 224, 0.35);
-  --green: #E0894F;
-  --green-rgb: 224, 137, 79;
-  --green-dim: #B96A35;
+  --green: #7FC48A;
+  --green-rgb: 127, 196, 138;
+  --green-dim: #6A93C2;
   --ink: #EAF0F6;
   --ink-muted: #A3B2C2;
   --ink-faint: #6B7C8F;
@@ -67,7 +67,7 @@
   --scrollbar-track: #0A1420;
   --scrollbar-thumb: #223347;
   --scrollbar-thumb-hover: rgba(141, 180, 224, 0.4);
-  --selection-bg: rgba(224, 137, 79, 0.35);
+  --selection-bg: rgba(127, 196, 138, 0.35);
   --selection-color: #ffffff;
 
   /* Semantic glow strengths — used for hover shadows, ambient blobs, and
@@ -77,7 +77,7 @@
   --glow-soft: rgba(141, 180, 224, 0.2);
   --glow-medium: rgba(141, 180, 224, 0.32);
   --glow-strong: rgba(141, 180, 224, 0.42);
-  --glow-green-soft: rgba(224, 137, 79, 0.22);
+  --glow-green-soft: rgba(127, 196, 138, 0.22);
 
   /* Card elevation shadow — subtle in dark mode (surfaces already read as
      "raised" via the glass blur), doing real work in light mode where a
@@ -120,9 +120,9 @@
   --cyan-rgb: 18, 53, 91;
   --cyan-dim: #0B2542;
   --cyan-glow: rgba(18, 53, 91, 0.14);
-  --green: #C8692E;
-  --green-rgb: 200, 105, 46;
-  --green-dim: #A5551F;
+  --green: #3F7D4E;
+  --green-rgb: 63, 125, 78;
+  --green-dim: #2E5A3D;
   --ink: #1B2733;
   --ink-muted: #4A5A6B;
   --ink-faint: #6A7A8B;
@@ -132,13 +132,13 @@
   --scrollbar-track: #F8F3E8;
   --scrollbar-thumb: #D6CCB6;
   --scrollbar-thumb-hover: rgba(18, 53, 91, 0.4);
-  --selection-bg: rgba(200, 105, 46, 0.25);
+  --selection-bg: rgba(63, 125, 78, 0.25);
   --selection-color: #1B2733;
 
   --glow-soft: rgba(18, 53, 91, 0.10);
   --glow-medium: rgba(18, 53, 91, 0.14);
   --glow-strong: rgba(18, 53, 91, 0.18);
-  --glow-green-soft: rgba(200, 105, 46, 0.18);
+  --glow-green-soft: rgba(63, 125, 78, 0.18);
 
   --card-shadow: 0 16px 36px -22px rgba(18, 53, 91, 0.16), 0 3px 10px -4px rgba(18, 53, 91, 0.07);
 }
