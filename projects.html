@@ -305,9 +305,9 @@
   </div>
 
   <main id="main-content">
-    <section class="section section--snug hud-grid" id="publication" style="padding-top: calc(var(--header-h) + 32px);">
+    <section class="section section--snug hud-grid" id="publication" style="padding-top: calc(var(--header-h) + 32px); padding-bottom: -1;">
   <div class="container">
-    <span class="eyebrow reveal">Publication</span>
+    <span class="eyebrow reveal" style="font-size:1.3rem; letter-spacing:0.12em;">Publication</span>
     
 
     <div class="glass-panel corner-frame reveal" style="margin-top:24px; padding:28px;">
@@ -317,32 +317,20 @@
         
       </div>
 
-      <p class="project-body-text" style="margin:0;">
+      <p class="project-body-text" style="margin:0; font-size:1.2rem; line-height:1.75;">
         B. Marasini, <strong style="font-weight:700; color:var(--ink);">S. Baskota</strong>, B. Karki, and P. Baniya,
         &ldquo;Crop Health Assessment Using UAV Imagery and Machine Learning-Based
         Classification,&rdquo; Presented at the IOE Graduate Conference, November 2026.
       </p>
 
-      <div class="report-box">
-        <div class="report-info">
-          <span class="report-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg></span>
-          <div>
-            <strong>Full paper (PDF)</strong>
-            <span class="report-note">Read it online or save a copy.</span>
-          </div>
-        </div>
-        <div class="report-actions">
-          <a href="assets/publications/crop-health-paper.pdf" target="_blank" rel="noopener" class="btn btn--primary">Read paper</a>
-          <a href="assets/publications/crop-health-paper.pdf" download class="btn btn--ghost">Download paper</a>
-        </div>
       </div>
     </div>
   </div>
 </section>
-    <header class="page-header hud-grid">
+    <header class="page-header hud-grid" style="padding-top: 12px;">
       <div class="container">
         <span class="eyebrow">Page // Projects</span>
-        <h1>Projects</h1>
+        <h1 style="font-size:3rem;">Research and Projects</h1>
           <p> Take a look at my projects, from my final-year research to AI applications and aircraft design. 
           Each one shares what I worked on, how I approached it, the tools I used, 
           and what I learned along the way.</p>
@@ -390,6 +378,31 @@
               </button>
             </div>
           </article>
+          <article class="glass-panel corner-frame research-card reveal">
+  <div class="research-card-media thumb-placeholder has-photo">
+  <img src="images/front.png" alt="The two-wheeled robot in the Gazebo test arena" loading="lazy">
+  <span class="status-chip status-chip--done">Completed</span>
+</div>
+  <div class="research-card-body">
+    <span class="eyebrow-pill">Robotics &middot; Simulation</span>
+    <h3>Two-Wheeled Robot: Finding a Way Around Obstacles</h3>
+    <p class="research-card-desc">
+      A simulated robot that drives to a target point on its own. A laser scanner
+      lets it see what is ahead, and it switches by itself between heading for the
+      goal and sliding along an obstacle until the way is clear.
+    </p>
+    <div class="tag-row">
+      <span class="tag">ROS Noetic</span>
+      <span class="tag">Gazebo</span>
+      <span class="tag">Python</span>
+      <span class="tag">LiDAR</span>
+      <span class="tag">Bug 0</span>
+    </div>
+    <button type="button" class="read-more-btn" data-modal-target="modal-two-wheeled-robot">
+      Read More
+    </button>
+  </div>
+</article>
 
           <!-- ============================================================
                CARD 2 — MINOR PROJECT
@@ -1398,6 +1411,155 @@ gust envelopes.
         </div>
       </div>
     </template>
+    <template id="modal-two-wheeled-robot">
+  <span class="eyebrow-pill">Robotics Project</span>
+  <h2>Teaching a Two-Wheeled Robot to Find Its Way Around Obstacles</h2>
+  <p class="featured-meta">Robotics project &middot; ROS Noetic and Gazebo simulation &middot; 2023</p>
+
+  <div class="project-subhead">In short</div>
+  <p class="project-body-text">
+    I built a small simulated robot that can drive to any point I give it, even
+    when walls and barriers get in the way. It looks around with a laser scanner,
+    and on its own it decides when to head straight for the goal and when to slide
+    along an obstacle until the way is clear again. Everything runs in ROS with
+    Gazebo, so I could test and break things safely before ever thinking about
+    real hardware.
+  </p>
+
+  <div class="project-subhead">Why I built it</div>
+  <p class="project-body-text">
+    A robot that only drives in a straight line towards its target works perfectly
+    right up to the first wall. Real places are never empty, so I wanted to
+    understand the simplest reliable way for a robot to deal with that. I chose an
+    algorithm called Bug 0 because it is small enough to understand completely,
+    and it still shows the core idea behind obstacle-aware navigation.
+  </p>
+
+  <div class="project-subhead">How it works</div>
+  <p class="project-body-text">
+    <strong>1. It sees.</strong> A laser scanner on top of the robot fires 720
+    beams across 180 degrees, 20 times a second, and can read up to 10 metres. I
+    split every scan into five zones (right, front right, front, front left and
+    left) and keep the closest reading in each one.
+  </p>
+  <p class="project-body-text">
+    <strong>2. It knows where it is.</strong> The robot keeps reporting its
+    position and heading, so it always knows which direction the goal is in.
+  </p>
+  <p class="project-body-text">
+    <strong>3. It decides.</strong> A small decision program, bug_0, watches both.
+    Heading for the goal is the default. If something shows up less than 1 metre
+    ahead, it hands control to the wall follower. As soon as the way towards the
+    goal is clear again, it hands control back.
+  </p>
+  <p class="project-body-text">
+    <strong>4. It moves.</strong> Whichever behaviour is in charge sends speed
+    commands to the two wheels.
+  </p>
+
+  <figure style="margin:22px 0;">
+    <img src="images/robot-bug0-states.png"
+         alt="Diagram of the robot switching between go to point and wall follower"
+         style="width:100%; height:auto; border-radius:12px; border:1px solid var(--border);" loading="lazy">
+    <figcaption style="margin-top:8px; font-size:0.9rem; color:var(--ink-muted);">
+      Diagram: the two behaviours and what makes the robot switch between them.
+    </figcaption>
+  </figure>
+
+  <figure style="margin:22px 0;">
+    <img src="images/robot-laser-zones.png"
+         alt="Diagram of the laser scan split into five zones around the robot"
+         style="width:100%; height:auto; border-radius:12px; border:1px solid var(--border);" loading="lazy">
+    <figcaption style="margin-top:8px; font-size:0.9rem; color:var(--ink-muted);">
+      
+    </figcaption>
+  </figure>
+  
+
+  <div class="project-subhead">The robot and its test arena</div>
+  <p class="project-body-text">
+    I modelled the robot from scratch: a 5 kg chassis, two driving wheels (20 cm
+    across, set 40 cm apart), a small caster at the front so it does not tip, and
+    the laser scanner on top. Gazebo's differential-drive plugin turns speed
+    commands into wheel motion. For testing I built two arenas out of concrete
+    jersey barriers: a walled arena, and a busier one with 12 more barriers placed
+    as obstacles.
+  </p>
+
+  <div class="project-subhead">The pieces I wrote</div>
+  <p class="project-body-text">
+    <strong>go_to_point</strong> turns the robot to face the goal, drives straight
+    at it and stops about 30 cm away. <strong>wall_follower</strong> finds the
+    obstacle, turns away from what is ahead and slides along its edge.
+    <strong>bug_0</strong> is the switching logic, and you give it the target
+    position when you launch it. I also wrote a simpler obstacle-avoidance node and
+    a few small helpers for reading the laser and stopping the robot.
+  </p>
+
+  <figure style="margin:22px 0;">
+    <img src="images/robot-architecture.png"
+         alt="Diagram of the ROS nodes and topics used in the project"
+         style="width:100%; height:auto; border-radius:12px; border:1px solid var(--border);" loading="lazy">
+    <figcaption style="margin-top:8px; font-size:0.9rem; color:var(--ink-muted);">
+      
+      Diagram: how the ROS nodes, topics and the robot connect.
+    </figcaption>
+  </figure>
+
+  <!-- YOUR OWN SIMULATION SCREENSHOTS GO HERE. See SCREENSHOTS-TO-TAKE.txt.
+       To show a screenshot, delete the two comment lines around its figure. -->
+  <!--
+  <figure style="margin:22px 0;">
+    <img src="images/two_wheel_robert/front.png"
+         alt="The robot inside the Gazebo test arena"
+         style="width:100%; height:auto; border-radius:12px; border:1px solid var(--border);" loading="lazy">
+    <figcaption style="margin-top:8px; font-size:0.9rem; color:var(--ink-muted);">
+      The robot inside the Gazebo test arena.
+    </figcaption>
+  </figure>
+  -->
+
+  <div class="project-subhead">What I learned and where it falls short</div>
+  <p class="project-body-text">
+    Bug 0 is the simplest of the &ldquo;bug&rdquo; family of algorithms. It has no
+    memory, so in some layouts (a deep U-shaped trap, for example) it can circle
+    forever. That limit turned out to be the most useful lesson: it showed me
+    exactly why smarter planners keep a map or remember where they have been. This
+    project runs in simulation only, not on a real robot yet.
+  </p>
+
+  <div class="project-subhead">What I would try next</div>
+  <p class="project-body-text">
+    Bug 1 and Bug 2, building a map of the arena (SLAM), and running the same
+    logic on a real two-wheeled platform.
+  </p>
+
+  <!-- OPTIONAL: add one honest result after you run it, for example:
+  <div class="project-subhead">Results</div>
+  <p class="project-body-text">In my test runs the robot reached the target in X out of Y attempts.</p>
+  -->
+
+  <div class="project-subhead">Tools Used</div>
+  <div class="tag-row featured-tags">
+    <span class="tag">ROS Noetic</span>
+    <span class="tag">Gazebo 11</span>
+    <span class="tag">Python 3</span>
+    <span class="tag">URDF / Xacro</span>
+    <span class="tag">LiDAR</span>
+    <span class="tag">RViz</span>
+    <span class="tag">Ubuntu 20.04</span>
+  </div>
+
+  <div class="project-subhead">Code</div>
+  <div class="report-actions" style="margin-top:12px;">
+    <a href="https://github.com/SAMEERCPU/two_wheeled_robot_ros" target="_blank" rel="noopener" class="btn btn--ghost">View code on GitHub</a>
+  </div>
+</template>
+    <!-- =====================================================
+         NEW "READ MORE" POP-UP DETAILS GO HERE (advanced): paste a
+         <template> block above this note. See EDIT-GUIDE.html
+          
+         ===================================================== -->
     <!-- =====================================================
          NEW "READ MORE" POP-UP DETAILS GO HERE (advanced): paste a
          <template> block above this note. See EDIT-GUIDE.html
